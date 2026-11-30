@@ -1,13 +1,15 @@
 import 'package:material_ui/material_ui.dart' as material_ui;
 
-/// The position of step titles in the enhanced horizontal stepper.
-enum HorizontalTitlePosition { inline, bottom }
+import 'en_stepper.dart' as legacy;
 
-/// The position of connector lines in the enhanced horizontal stepper.
-enum HorizontalLinePosition { center, top }
+/// The enhanced horizontal stepper title position.
+typedef HorizontalTitlePosition = legacy.HorizontalTitlePosition;
+
+/// The enhanced horizontal stepper connector line position.
+typedef HorizontalLinePosition = legacy.HorizontalLinePosition;
 
 /// A material step whose design-system types come from `material_ui`.
-@immutable
+@material_ui.immutable
 class EnStep {
   const EnStep({
     this.icon,

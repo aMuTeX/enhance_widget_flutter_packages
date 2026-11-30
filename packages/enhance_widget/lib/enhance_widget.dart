@@ -7,5 +7,6 @@ export 'src/en_expansion_panel/en_expand_icon.dart';
 export 'src/en_expansion_panel/en_expand_list_view.dart';
 export 'src/en_expansion_panel/en_expansion_panel.dart';
 export 'src/en_expansion_panel/en_expansion_tile.dart';
-export 'src/en_stepper/en_stepper.dart' hide EnStep, EnStepper;
+export 'src/en_stepper/en_stepper.dart'
+    hide EnStep, EnStepper, HorizontalTitlePosition, HorizontalLinePosition;
 export 'src/en_stepper/en_stepper_material_ui.dart';
