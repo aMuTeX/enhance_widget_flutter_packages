@@ -1,1 +1,3 @@
-/Users/shang/GitHub/ai_rules/cursor/rules/flutter-publish-package.mdc
+# Flutter package publishing rule
+
+This rule previously pointed to a local file outside this repository. Keep repository rule files self-contained so Git-based package consumers can safely fetch the repository.
