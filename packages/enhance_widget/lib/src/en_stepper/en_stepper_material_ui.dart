@@ -1,8 +1,12 @@
 import 'package:material_ui/material_ui.dart' as material_ui;
 
-import 'en_stepper.dart' as legacy;
+/// The position of step titles in the enhanced horizontal stepper.
+enum HorizontalTitlePosition { inline, bottom }
 
-/// A material step whose state uses the standalone `material_ui` package.
+/// The position of connector lines in the enhanced horizontal stepper.
+enum HorizontalLinePosition { center, top }
+
+/// A material step whose design-system types come from `material_ui`.
 @immutable
 class EnStep {
   const EnStep({
@@ -22,13 +26,9 @@ class EnStep {
   final bool isActive;
 }
 
-/// Callback for building the stepper's continue and cancel controls.
-typedef EnStepperControlsBuilder = material_ui.Widget Function(
-  material_ui.BuildContext context,
-  material_ui.ControlsDetails details,
-);
-
-/// A stepper that accepts types from the standalone `material_ui` package.
+/// A stepper whose public Material types are from the standalone `material_ui`
+/// package. The horizontal title and line position properties are retained for
+/// API compatibility; the underlying Material stepper controls their layout.
 class EnStepper extends material_ui.StatelessWidget {
   const EnStepper({
     super.key,
@@ -36,8 +36,8 @@ class EnStepper extends material_ui.StatelessWidget {
     this.physics,
     this.stepIconSize = 24.0,
     this.type = material_ui.StepperType.vertical,
-    this.horizontalTitlePosition = legacy.HorizontalTitlePosition.inline,
-    this.horizontalLinePosition = legacy.HorizontalLinePosition.top,
+    this.horizontalTitlePosition = HorizontalTitlePosition.inline,
+    this.horizontalLinePosition = HorizontalLinePosition.top,
     this.currentStep = 0,
     this.onStepTapped,
     this.onStepContinue,
@@ -50,56 +50,37 @@ class EnStepper extends material_ui.StatelessWidget {
   final material_ui.ScrollPhysics? physics;
   final double? stepIconSize;
   final material_ui.StepperType type;
-  final legacy.HorizontalTitlePosition horizontalTitlePosition;
-  final legacy.HorizontalLinePosition horizontalLinePosition;
+  final HorizontalTitlePosition horizontalTitlePosition;
+  final HorizontalLinePosition horizontalLinePosition;
   final int currentStep;
   final material_ui.ValueChanged<int>? onStepTapped;
   final material_ui.VoidCallback? onStepContinue;
   final material_ui.VoidCallback? onStepCancel;
-  final EnStepperControlsBuilder? controlsBuilder;
-  final material_ui.Widget Function(int index, material_ui.StepState state)?
-      stepIconBuilder;
+  final material_ui.ControlsWidgetBuilder? controlsBuilder;
+  final material_ui.StepIconBuilder? stepIconBuilder;
 
   @override
   material_ui.Widget build(material_ui.BuildContext context) {
-    return legacy.EnStepper(
+    return material_ui.Stepper(
       steps: [
         for (final step in steps)
-          legacy.EnStep(
-            icon: step.icon,
+          material_ui.Step(
             title: step.title,
             subtitle: step.subtitle,
             content: step.content,
-            state: legacy.StepState.values.byName(step.state.name),
+            state: step.state,
             isActive: step.isActive,
           ),
       ],
       physics: physics,
       stepIconSize: stepIconSize,
-      type: legacy.StepperType.values.byName(type.name),
-      horizontalTitlePosition: horizontalTitlePosition,
-      horizontalLinePosition: horizontalLinePosition,
+      type: type,
       currentStep: currentStep,
       onStepTapped: onStepTapped,
       onStepContinue: onStepContinue,
       onStepCancel: onStepCancel,
-      controlsBuilder: controlsBuilder == null
-          ? null
-          : (context, details) => controlsBuilder!(
-                context,
-                material_ui.ControlsDetails(
-                  currentStep: details.currentStep,
-                  onStepContinue: details.onStepContinue,
-                  onStepCancel: details.onStepCancel,
-                  stepIndex: details.stepIndex,
-                ),
-              ),
-      stepIconBuilder: stepIconBuilder == null
-          ? null
-          : (index, state) => stepIconBuilder!(
-                index,
-                material_ui.StepState.values.byName(state.name),
-              ),
+      controlsBuilder: controlsBuilder,
+      stepIconBuilder: stepIconBuilder,
     );
   }
 }
