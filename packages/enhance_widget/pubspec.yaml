@@ -1,18 +1,19 @@
 name: enhance_widget
 description: "Enhanced Flutter widgets: expansion panel, stepper, bottom navigation bar, box decoration, and decoration image."
-version: 1.0.1
+version: 1.1.0
 homepage: https://github.com/shang1219178163/flutter_packages/tree/main/packages/enhance_widget
 repository: https://github.com/shang1219178163/flutter_packages/tree/main/packages/enhance_widget
 
 environment:
   sdk: ^3.11.0
-  flutter: ">=3.41.0"
+  flutter: ">=3.50.0"
 
 resolution: workspace
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
   vector_math: ^2.1.4
 
 dev_dependencies:

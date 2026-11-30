@@ -1,3 +1,7 @@
+## 1.1.0
+
+* Require Flutter 3.50 or later and use the standalone `material_ui` package.
+
 ## 1.0.1
 
 * Fix analyzer warnings: use `Color.a` instead of deprecated `Color.alpha`.
